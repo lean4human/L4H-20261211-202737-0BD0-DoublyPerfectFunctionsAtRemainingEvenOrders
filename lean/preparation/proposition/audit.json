@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Half-order one would give order two, which is ruled out on page two in conjunction with equation seven. The strict bound retains the remaining cases.",
+      "clause": "admissible-orders",
+      "conclusion": "For every qualifying modulus the target requires a witness, and the witness may depend on the modulus chosen by the outer quantifier.",
+      "definitions": "The modulus is twice the natural half-order. The local nonzero instance for that modulus follows from the strict lower bound.",
+      "dependencies": "The order conditions are natural-number divisibility and inequalities. The source range is the final remark of section six subsection B, read with pages two and four.",
+      "hypotheses": "The half-order exceeds one and is divisible by neither two nor three, exactly as required for the unresolved orders in the article.",
+      "nonvacuity": "Half-orders five, seven, and eleven qualify, giving the first uncovered orders ten, fourteen, and twenty-two listed on page four.",
+      "quantifiers": "Every natural half-order is quantified first, and the function witness is chosen only after a half-order satisfies all three conditions.",
+      "scope_and_credit": "This is the remaining-order problem posed by David Gross and Paulina Goedicke. The neighboring kite remark quantifies matrix sizes over a fixed binary field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes the origin and all pairs with either coordinate zero. These points participate in the same functional obligations as all other points.",
+      "clause": "function-domain",
+      "conclusion": "A single function on the whole phase space has to satisfy the unit-modulus condition and both of the autocorrelation identities.",
+      "definitions": "The product of two copies of the residue ring is the phase space used when each block has one coordinate. The function codomain is the complex field.",
+      "dependencies": "The domain specializes the two blocks of the residue phase space in section two subsection A to one coordinate each, as in the remaining-order examples.",
+      "hypotheses": "Both coordinates use the same positive modulus fixed by the outer quantifier. The quantifier ranges over arbitrary complex-valued functions on this space.",
+      "nonvacuity": "For order ten the space has one hundred input pairs. The witness has to satisfy the unit-modulus and correlation constraints throughout that entire space.",
+      "quantifiers": "There is one existentially quantified function for each admissible order. Its value is defined for every pair of residues at that order.",
+      "scope_and_credit": "Gross and Goedicke ask for a function in this general class. The frozen domain leaves the form of the witness free, including its complex phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shift the pairing and its representative are zero, giving phase one. Residue subtraction followed by the representative also handles negative integer differences.",
+      "clause": "symplectic-twist",
+      "conclusion": "The second sum multiplies the base correlation term by the root raised to that representative. The order of the two terms in the symplectic form agrees with the paper.",
+      "definitions": "The root is the exponential of positive two pi times the imaginary unit divided by the order. The pairing is first shift coordinate times second sample coordinate minus their reversed-coordinate product.",
+      "dependencies": "Equation five fixes the sign through the standard symplectic matrix. Equation six uses that pairing with a positive exponent, and the final target line uses the residue representative.",
+      "hypotheses": "The order is positive. The pairing is computed modulo that order and its exponent uses the least nonnegative representative, as permitted by the periodicity of the root.",
+      "nonvacuity": "For the two standard coordinate vectors in order ten the pairing is one, so the factor can genuinely differ from one.",
+      "quantifiers": "For each admissible order one primitive complex root is fixed. The phase is then evaluated for every shift and every summation point.",
+      "scope_and_credit": "The twist follows Gross and Goedicke’s phase-space conventions in their formulation of Rather’s Weyl–Heisenberg diagonal ansatz.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin also has norm one. At a zero shift every conjugate product therefore has value one and both sums have the order-squared value.",
+      "clause": "unit-modulus",
+      "conclusion": "Every value of the witness lies on the complex unit circle, which gives the first of the three conditions in equation seven.",
+      "definitions": "The norm in Lean is the complex absolute value in the manuscript. Its value one gives the source’s unimodularity condition.",
+      "dependencies": "The first line of equation seven gives entrywise unit modulus. The frozen target expresses it with the Mathlib complex norm.",
+      "hypotheses": "The norm is taken on the same complex-valued function that appears in both correlation sums. The input has the fixed order throughout.",
+      "nonvacuity": "Every included phase space contains a zero pair and other points. The zero-valued function fails the norm condition immediately.",
+      "quantifiers": "For each candidate witness the norm constraint applies to every phase-space point, including the origin.",
+      "scope_and_credit": "The paper defines double perfection by this unit-modulus requirement together with the two autocorrelation conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shift the ordinary sum is a sum of unit squared moduli and has exactly the required number of terms.",
+      "clause": "ordinary-autocorrelation",
+      "conclusion": "The ordinary sum equals the square of the order at the origin and equals zero at every nonzero shift, precisely the second line of equation seven.",
+      "definitions": "Use the complex conjugate at the summation point multiplied by the function at that point plus the shift, as in equation six.",
+      "dependencies": "Equation six gives the ordinary correlation and equation seven gives its required normalization. In Lean the finite sum is indexed by the full product type.",
+      "hypotheses": "The same unit-modulus witness is used in both factors. The addition in the shifted argument is addition in the two-coordinate residue phase space.",
+      "nonvacuity": "There are nonzero shifts at every allowed order, so the required cancellation is a substantive condition on the witness.",
+      "quantifiers": "The ordinary identity holds for every shift. For each shift its finite sum runs over every phase-space point.",
+      "scope_and_credit": "This is the ordinary part of Gross and Goedicke’s definition and is required together with their twisted part.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shift the twisting phase is one for every summand and the sum is the order squared. Every nonzero shift must give zero.",
+      "clause": "twisted-autocorrelation",
+      "conclusion": "The twisted sum has the same point-mass right-hand side as the ordinary sum, the third condition in equation seven.",
+      "definitions": "The complex conjugate and shifted value are multiplied by the positive root phase of the symplectic form, with its exponent taken as a natural representative.",
+      "dependencies": "Equations five and six fix the signed phase and equation seven fixes the common normalization. The target uses complex exponentiation by a natural power of the fixed root.",
+      "hypotheses": "The root of unity and the full summation domain are fixed by the admissible order. The pairing depends on the shift and the summation variable.",
+      "nonvacuity": "Nonzero shifts occur for every admitted order and can give nontrivial phases inside their sums, so the twisted requirement imposes an additional constraint.",
+      "quantifiers": "The twisted relation is required at every shift, with the same witness and full summation over the phase space used in the ordinary relation.",
+      "scope_and_credit": "Together with the ordinary identity and unit modulus, this is the double perfection required by the open problem stated by Gross and Goedicke.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "338508cdfaf0360b12a7021085b4f9e152d31f5c13cc8f7042c5d2b0d6bacf47",
+  "repository": "lean4human/L4H-20261211-202737-0BD0-DoublyPerfectFunctionsAtRemainingEvenOrders",
+  "reviewer_operation": "site-review-WcQHKFCIuOhHSiWQmm9vJhNJ36Uv9pmFax8hrwVZcE0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last remark after Theorem Five on page seventeen explicitly asks for doubly perfect functions at the even orders whose half-order is divisible by neither two nor three. Page four identifies the first cases and the intended per-order phase space, and page two with equation seven excludes order two. Page three supplies the residue phase space, the standard symplectic pairing and the two correlation definitions in equations five and six. Equation seven gives all three witness conditions. In two coordinates its normalization is the square of the order. The frozen proposition requires, for every admitted half-order, a function satisfying unit modulus and both correlations at every shift, with the stated sign and domain.",
+  "source_digest": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b",
+  "target_id": "proposition"
+}

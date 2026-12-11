@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $d_1>1$ with $2\\nmid d_1$ and $3\\nmid d_1$, set $d=2d_1$. Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.",
+      "id": "admissible-orders",
+      "lean_fragment": "  ∀ d₁ : ℕ, 1 < d₁ → ¬ (2 ∣ d₁) → ¬ (3 ∣ d₁) →\n    let d : ℕ := 2 * d₁\n    letI : NeZero d := ⟨by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.",
+      "id": "function-domain",
+      "lean_fragment": "    ∃ f : ZMod d × ZMod d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\omega_d=\\exp(2\\pi i/d)$ and the symplectic form $[a,b]=a_1b_2-a_2b_1$ on pairs of coordinates. Write $\\operatorname{rep}_d(x)$ for the least nonnegative representative of a residue and $\\delta_{a,0}$ for the Kronecker delta at zero.",
+      "id": "symplectic-twist",
+      "lean_fragment": "    let ω : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    ∃ f : ZMod d × ZMod d → ℂ,\n      (∀ a, ‖f a‖ = 1) ∧\n      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧\n        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Concretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.",
+      "id": "unit-modulus",
+      "lean_fragment": "      (∀ a, ‖f a‖ = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\",
+      "id": "ordinary-autocorrelation",
+      "lean_fragment": "      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.",
+      "id": "twisted-autocorrelation",
+      "lean_fragment": "        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-24ae0b08b74a6ffe699ccfffa8cc6b987a78ae85",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence across the specified orders. Each order requires a complex function of unit modulus on its two-coordinate phase space, with both ordinary and symplectically twisted autocorrelations equal to a point mass at zero whose weight is the square of the order.",
+      "credit": "David Gross and Paulina Goedicke pose the remaining-order construction problem and give the autocorrelation formulation. Their construction builds on the Weyl–Heisenberg diagonal ansatz of Suhail Ahmad Rather. The order-two obstruction is credited to Atsushi Higuchi and Anthony Sudbery.",
+      "motivation": "Gross and Goedicke ask for doubly perfect functions at the even orders left by their construction methods. At each such order, a doubly perfect function would give a complex Hadamard matrix proportional to a two-unitary through their theorem.",
+      "statement": "For every natural number $d_1>1$ with $2\\nmid d_1$ and $3\\nmid d_1$, set $d=2d_1$. Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.\n\nUse $\\omega_d=\\exp(2\\pi i/d)$ and the symplectic form $[a,b]=a_1b_2-a_2b_1$ on pairs of coordinates. Write $\\operatorname{rep}_d(x)$ for the least nonnegative representative of a residue and $\\delta_{a,0}$ for the Kronecker delta at zero.\n\nConcretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+      "title": "Doubly perfect functions at the remaining even orders"
+    },
+    "zh": {
+      "contribution": "冻结命题对指定范围内的每个阶数断言存在性。每阶均须在二坐标相空间上给出一个单位模复值函数，使普通自相关和辛扭曲自相关都等于集中在零点、权重为阶数平方的点质量。",
+      "credit": "戴维·格罗斯和保利娜·格迪克提出这个余下阶数的构造问题，并给出自相关表述。这个构造框架沿用苏海勒·艾哈迈德·拉瑟的韦尔–海森堡对角试探形式。阶二的障碍归于樋口敦士和安东尼·萨德伯里。",
+      "motivation": "格罗斯和格迪克提出在已有构造尚未覆盖的偶数阶上寻找双重完美函数。每个这样的阶数只要找到一个双重完美函数，就可用他们的定理得到与二重酉矩阵成比例的复 Hadamard 矩阵。",
+      "statement": "对每个满足 $2\\nmid d_1$ 和 $3\\nmid d_1$ 的自然数 $d_1>1$，令 $d=2d_1$。在离散相空间 $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$ 上构造一个双重完美函数 $\\lambda\\colon V_d\\to\\mathbb{C}$。\n\n令 $\\omega_d=\\exp(2\\pi i/d)$，并在坐标对上取辛形式 $[a,b]=a_1b_2-a_2b_1$。记 $\\operatorname{rep}_d(x)$ 为剩余类的最小非负代表元，$\\delta_{a,0}$ 为原点处的克罗内克符号。\n\n具体而言，对每个 $a\\in V_d$，函数须满足 $|\\lambda(a)|=1$ 以及以下两个恒等式。\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+      "title": "其余偶数阶上的双重完美函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202737-0BD0-DoublyPerfectFunctionsAtRemainingEvenOrders",
+  "review_scope": {
+    "boundary_cases": "Half-order one is excluded by the order-two obstruction. Even half-orders and multiples of three are outside the residual range. The correlation identities include the zero shift and all nonzero shifts.",
+    "correspondence": {
+      "conclusion": "For each admissible half-order there exists a complex-valued function of unit modulus whose two autocorrelations agree with the point mass of weight the order squared at zero for every shift.",
+      "correspondence": "The target quantifies over each half-order before quantifying the function. It uses complex conjugation on the base value, addition for the shift, and the positive symplectic phase in the second sum. The zero-shift value agrees with the size of the two-coordinate phase space.",
+      "definitions": "Use the two-coordinate residue phase space with its standard symplectic form. The twisting factor uses the positive primitive complex root of unity raised to the least nonnegative representative of the symplectic pairing.",
+      "hypotheses": "The half-order ranges over natural numbers greater than one and divisible by neither two nor three. This excludes order two, which the source rules out separately, and enforces a positive modulus.",
+      "reviewer": "site-review-WcQHKFCIuOhHSiWQmm9vJhNJ36Uv9pmFax8hrwVZcE0",
+      "scope": "The proposition captures the independent remaining-order construction in the final remark. It places no restriction on the form of the witness. The paper’s binary kite remark concerns a separate matrix family and has its own catalog entry.",
+      "source_statement": "The final remark after Theorem Five in section six subsection B explicitly leaves construction of doubly perfect functions at the remaining even orders open. Section two supplies the definitions and lists ten, fourteen, and twenty-two as the first outstanding orders."
+    },
+    "dependencies": "The statement uses Mathlib for residue rings, finite sums, the complex norm and conjugation, and the complex exponential. The source definitions are equations five through seven with one coordinate in each of the two blocks.",
+    "domains": "The order and its half are natural numbers, the two phase-space coordinates are residues modulo the positive order, and function values and both sums lie in the complex numbers.",
+    "nonvacuity": "Half-orders five, seven, and eleven satisfy the hypotheses, yielding the paper’s examples ten, fourteen, and twenty-two. Each such phase space has the square of its order many elements.",
+    "preparer": "site-publication-24ae0b08b74a6ffe699ccfffa8cc6b987a78ae85",
+    "reviewer": "site-review-WcQHKFCIuOhHSiWQmm9vJhNJ36Uv9pmFax8hrwVZcE0",
+    "source_sha256": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b",
+    "target_digest": "3548e0c8d33e7dd4fd2e158f4cb5c0340b6c6066204cee46a26ab0ae79b91429"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Gross",
+      "Paulina Goedicke"
+    ],
+    "locator": "Page seventeen, Section Six, subsection B, final remark after Theorem Five.",
+    "path": "README.md",
+    "prior_credit": "Gross and Goedicke posed this construction problem and formulated double perfection using standard and twisted autocorrelations, building on the Weyl–Heisenberg diagonal ansatz of Suhail Ahmad Rather.",
+    "revision": "24ae0b08b74a6ffe699ccfffa8cc6b987a78ae85",
+    "sha256": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b"
+  },
+  "source_digest": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b",
+  "sources": {
+    "README.md": {
+      "sha256": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d₁ : ℕ, 1 < d₁ → ¬ (2 ∣ d₁) → ¬ (3 ∣ d₁) →\n    let d : ℕ := 2 * d₁\n    letI : NeZero d := ⟨by omega⟩\n    let ω : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    ∃ f : ZMod d × ZMod d → ℂ,\n      (∀ a, ‖f a‖ = 1) ∧\n      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧\n        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ\n",
+    "state": "preparing",
+    "target_digest": "3548e0c8d33e7dd4fd2e158f4cb5c0340b6c6066204cee46a26ab0ae79b91429"
+  },
+  "target_id": "proposition"
+}
