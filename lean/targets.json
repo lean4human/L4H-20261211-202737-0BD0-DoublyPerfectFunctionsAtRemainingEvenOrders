@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202737-0BD0-DoublyPerfectFunctionsAtRemainingEvenOrders",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every natural number $d_1>1$ with $2\\nmid d_1$ and $3\\nmid d_1$, set $d=2d_1$. Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.\n\nUse $\\omega_d=\\exp(2\\pi i/d)$ and the symplectic form $[a,b]=a_1b_2-a_2b_1$ on pairs of coordinates. Write $\\operatorname{rep}_d(x)$ for the least nonnegative representative of a residue and $\\delta_{a,0}$ for the Kronecker delta at zero.\n\nConcretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+          "title": "Doubly perfect functions at the remaining even orders",
+          "value": "A construction in these orders would complete the existence range beyond order two for doubly perfect functions and yield complex Hadamard two-unitaries through the authors’ construction."
+        },
+        "zh": {
+          "statement": "对每个满足 $2\\nmid d_1$ 和 $3\\nmid d_1$ 的自然数 $d_1>1$，令 $d=2d_1$。在离散相空间 $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$ 上构造一个双重完美函数 $\\lambda\\colon V_d\\to\\mathbb{C}$。\n\n令 $\\omega_d=\\exp(2\\pi i/d)$，并在坐标对上取辛形式 $[a,b]=a_1b_2-a_2b_1$。记 $\\operatorname{rep}_d(x)$ 为剩余类的最小非负代表元，$\\delta_{a,0}$ 为原点处的克罗内克符号。\n\n具体而言，对每个 $a\\in V_d$，函数须满足 $|\\lambda(a)|=1$ 以及以下两个恒等式。\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+          "title": "其余偶数阶上的双重完美函数",
+          "value": "若能在这些阶数上完成构造，便可覆盖所有大于二的阶数，并可借助原作者的构造得到复 Hadamard 二重酉矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Gross",
+          "Paulina Goedicke"
+        ],
+        "locator": "Page seventeen, Section Six, subsection B, final remark after Theorem Five.",
+        "path": "README.md",
+        "prior_credit": "Gross and Goedicke posed this construction problem and formulated double perfection using standard and twisted autocorrelations, building on the Weyl–Heisenberg diagonal ansatz of Suhail Ahmad Rather.",
+        "revision": "24ae0b08b74a6ffe699ccfffa8cc6b987a78ae85",
+        "sha256": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b"
+      },
+      "state": "preparing",
+      "target_digest": "3548e0c8d33e7dd4fd2e158f4cb5c0340b6c6066204cee46a26ab0ae79b91429"
+    }
+  }
 }
