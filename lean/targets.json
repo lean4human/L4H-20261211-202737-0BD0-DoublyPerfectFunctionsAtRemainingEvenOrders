@@ -24,6 +24,30 @@
           "value": "若能在这些阶数上完成构造，便可覆盖所有大于二的阶数，并可借助原作者的构造得到复 Hadamard 二重酉矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound excludes the impossible order two, and the divisibility restrictions exclude orders divisible by four or six. The first admissible orders are ten, fourteen and twenty-two. The zero shift remains included in both identities.",
+        "correspondence": {
+          "conclusion": "For each such order, one complex-valued function on the entire two-coordinate phase space must satisfy the modulus restriction and both identities at all shifts.",
+          "correspondence": "The product of the two residue types represents phase space. Conjugation, exhaustive finite summation, and the least nonnegative residue used in the twist implement the source conventions. The conditional represents the scaled delta.",
+          "definitions": "The second section defines double perfection by unit modulus and two autocorrelation identities. Its standard symplectic form and positive complex root of unity fix the sign of the twisted factor.",
+          "hypotheses": "The target ranges over natural half-orders greater than one and assumes that neither two nor three divides the half-order. Twice the half-order is the coordinate modulus.",
+          "reviewer": "site-review-r5UinwCxRdD5qW7Vt1NWmFWDzYVWBsfkYXP_tZwco2g",
+          "scope": "The register fixes the affirmative existence proposition for the authors’ explicitly requested orders. The separate binary kite observation concerns a matrix family over the binary field.",
+          "source_statement": "The final remark after Theorem Five asks for a construction at the remaining even orders. The examples at the end of the earlier Hadamard subsection and the order-two obstruction fix the lower boundary."
+        },
+        "dependencies": "The target imports Mathlib. The named lower bound supplies positivity for the local nonzero modulus instance. No binary matrix classification or other existence theorem is used as a hypothesis.",
+        "domains": "The half-order is natural. Inputs and shifts are pairs of residues at the doubled modulus, and function values and both autocorrelations are complex.",
+        "evidence": {
+          "audit_sha256": "0ecbb5da91720ad1b1fa3fce68ad33e05ea6f9afda003e1999765582ace2185b",
+          "owner_pull_request": 2,
+          "proposal_sha256": "cdcd4c4be0395a375cafd83302fd575bbb24ecfcfa842e454c5749e931594a69"
+        },
+        "nonvacuity": "Half-order five satisfies both divisibility restrictions and gives order ten. For each admissible order the target requires a single function satisfying the simultaneous global conditions.",
+        "preparer": "site-publication-57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
+        "reviewer": "site-review-r5UinwCxRdD5qW7Vt1NWmFWDzYVWBsfkYXP_tZwco2g",
+        "source_sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177",
+        "target_digest": "b74298300f6bc174a7c76c8f753170db78aa9c4a520ef6c9f019ae9239a6a5a5"
+      },
       "source": {
         "authors": [
           "David Gross",
@@ -35,7 +59,7 @@
         "revision": "57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
         "sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b74298300f6bc174a7c76c8f753170db78aa9c4a520ef6c9f019ae9239a6a5a5"
     }
   }
