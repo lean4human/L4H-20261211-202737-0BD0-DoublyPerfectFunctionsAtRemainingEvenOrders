@@ -32,11 +32,11 @@
         "locator": "Page seventeen, Section Six, subsection B, final remark after Theorem Five.",
         "path": "README.md",
         "prior_credit": "Gross and Goedicke posed this construction problem and formulated double perfection using standard and twisted autocorrelations, building on the Weyl–Heisenberg diagonal ansatz of Suhail Ahmad Rather.",
-        "revision": "24ae0b08b74a6ffe699ccfffa8cc6b987a78ae85",
-        "sha256": "e80a940343a0d11da51b9711aced1a70242b2148bf419b635704a63a245b376b"
+        "revision": "57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
+        "sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177"
       },
       "state": "preparing",
-      "target_digest": "3548e0c8d33e7dd4fd2e158f4cb5c0340b6c6066204cee46a26ab0ae79b91429"
+      "target_digest": "b74298300f6bc174a7c76c8f753170db78aa9c4a520ef6c9f019ae9239a6a5a5"
     }
   }
 }
