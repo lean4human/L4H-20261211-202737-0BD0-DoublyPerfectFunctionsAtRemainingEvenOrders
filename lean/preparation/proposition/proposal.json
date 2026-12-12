@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $d_1>1$ with $2\\nmid d_1$ and $3\\nmid d_1$, set $d=2d_1$.",
+      "id": "admissible-orders",
+      "lean_fragment": "  ∀ (d₁ : ℕ) (hd₁ : 1 < d₁), ¬ (2 ∣ d₁) → ¬ (3 ∣ d₁) →\n    let d : ℕ := 2 * d₁\n    letI : NeZero d := ⟨by\n      change 2 * d₁ ≠ 0\n      omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.",
+      "id": "function-domain",
+      "lean_fragment": "    ∃ f : ZMod d × ZMod d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use $\\omega_d=\\exp(2\\pi i/d)$ and the symplectic form $[a,b]=a_1b_2-a_2b_1$ on pairs of coordinates. Write $\\operatorname{rep}_d(x)$ for the least nonnegative representative of a residue",
+      "id": "symplectic-twist",
+      "lean_fragment": "    let ω : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    ∃ f : ZMod d × ZMod d → ℂ,\n      (∀ a, ‖f a‖ = 1) ∧\n      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧\n        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Concretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.",
+      "id": "unit-modulus",
+      "lean_fragment": "      (∀ a, ‖f a‖ = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\delta_{a,0}$ for the Kronecker delta at zero.\n\nConcretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\",
+      "id": "scaled-delta",
+      "lean_fragment": "      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\",
+      "id": "ordinary-autocorrelation",
+      "lean_fragment": "      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.",
+      "id": "twisted-autocorrelation",
+      "lean_fragment": "        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
+  "reading": {
+    "en": {
+      "contribution": "The target states existence for each admissible order. Its one complex-valued witness has unit modulus at every point and satisfies the ordinary and symplectically twisted autocorrelation identities at every shift.",
+      "credit": "David Gross and Paulina Goedicke posed the construction in the last remark after Theorem Five. They generalize Suhail Ahmad Rather’s Weyl–Heisenberg diagonal ansatz and cite Atsushi Higuchi and Anthony Sudbery for the order-two obstruction.",
+      "motivation": "Gross and Goedicke use doubly perfect functions to construct complex Hadamard two-unitaries. They identify a remaining family of even orders, beginning at ten, for which they seek such functions.",
+      "statement": "For every natural number $d_1>1$ with $2\\nmid d_1$ and $3\\nmid d_1$, set $d=2d_1$. Construct a doubly perfect function $\\lambda\\colon V_d\\to\\mathbb{C}$ on the discrete phase space $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$.\n\nUse $\\omega_d=\\exp(2\\pi i/d)$ and the symplectic form $[a,b]=a_1b_2-a_2b_1$ on pairs of coordinates. Write $\\operatorname{rep}_d(x)$ for the least nonnegative representative of a residue and $\\delta_{a,0}$ for the Kronecker delta at zero.\n\nConcretely, the function must satisfy $|\\lambda(a)|=1$ and both of the following identities for every $a\\in V_d$.\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+      "title": "Doubly perfect functions at the remaining even orders"
+    },
+    "zh": {
+      "contribution": "目标要求每个容许阶数都存在一个复值函数，其在每一点的模长为一，且在每个平移处同时满足普通自相关及辛扭曲自相关恒等式。",
+      "credit": "David Gross 与 Paulina Goedicke 在定理五后的最后一条评注中提出这项构造问题。他们推广了 Suhail Ahmad Rather 的 Weyl–Heisenberg 对角试探形式，并援引 Atsushi Higuchi 与 Anthony Sudbery 的阶二排除结果。",
+      "motivation": "格罗斯与戈德克用双重完美函数构造复 Hadamard 二重酉矩阵，并提出在首个阶数为十的其余一族偶数阶上构造这种函数。",
+      "statement": "对每个满足 $2\\nmid d_1$ 和 $3\\nmid d_1$ 的自然数 $d_1>1$，令 $d=2d_1$。在离散相空间 $V_d=(\\mathbb{Z}/d\\mathbb{Z})^2$ 上构造一个双重完美函数 $\\lambda\\colon V_d\\to\\mathbb{C}$。\n\n令 $\\omega_d=\\exp(2\\pi i/d)$，并在坐标对上取辛形式 $[a,b]=a_1b_2-a_2b_1$。记 $\\operatorname{rep}_d(x)$ 为剩余类的最小非负代表元，$\\delta_{a,0}$ 为原点处的克罗内克符号。\n\n具体而言，对每个 $a\\in V_d$，函数须满足 $|\\lambda(a)|=1$ 以及以下两个恒等式。\n\n$$\n\\begin{aligned}\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)&=d^2\\delta_{a,0},\\\\\n\\sum_{b\\in V_d}\\overline{\\lambda(b)}\\,\\lambda(a+b)\\,\n  \\omega_d^{\\operatorname{rep}_d([a,b])}&=d^2\\delta_{a,0}.\n\\end{aligned}\n$$",
+      "title": "其余偶数阶上的双重完美函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202737-0BD0-DoublyPerfectFunctionsAtRemainingEvenOrders",
+  "review_scope": {
+    "boundary_cases": "The lower bound excludes the impossible order two, and the divisibility restrictions exclude orders divisible by four or six. The first admissible orders are ten, fourteen and twenty-two. The zero shift remains included in both identities.",
+    "correspondence": {
+      "conclusion": "For each such order, one complex-valued function on the entire two-coordinate phase space must satisfy the modulus restriction and both identities at all shifts.",
+      "correspondence": "The product of the two residue types represents phase space. Conjugation, exhaustive finite summation, and the least nonnegative residue used in the twist implement the source conventions. The conditional represents the scaled delta.",
+      "definitions": "The second section defines double perfection by unit modulus and two autocorrelation identities. Its standard symplectic form and positive complex root of unity fix the sign of the twisted factor.",
+      "hypotheses": "The target ranges over natural half-orders greater than one and assumes that neither two nor three divides the half-order. Twice the half-order is the coordinate modulus.",
+      "reviewer": "site-review-r5UinwCxRdD5qW7Vt1NWmFWDzYVWBsfkYXP_tZwco2g",
+      "scope": "The register fixes the affirmative existence proposition for the authors’ explicitly requested orders. The separate binary kite observation concerns a matrix family over the binary field.",
+      "source_statement": "The final remark after Theorem Five asks for a construction at the remaining even orders. The examples at the end of the earlier Hadamard subsection and the order-two obstruction fix the lower boundary."
+    },
+    "dependencies": "The target imports Mathlib. The named lower bound supplies positivity for the local nonzero modulus instance. No binary matrix classification or other existence theorem is used as a hypothesis.",
+    "domains": "The half-order is natural. Inputs and shifts are pairs of residues at the doubled modulus, and function values and both autocorrelations are complex.",
+    "nonvacuity": "Half-order five satisfies both divisibility restrictions and gives order ten. For each admissible order the target requires a single function satisfying the simultaneous global conditions.",
+    "preparer": "site-publication-57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
+    "reviewer": "site-review-r5UinwCxRdD5qW7Vt1NWmFWDzYVWBsfkYXP_tZwco2g",
+    "source_sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177",
+    "target_digest": "b74298300f6bc174a7c76c8f753170db78aa9c4a520ef6c9f019ae9239a6a5a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Gross",
+      "Paulina Goedicke"
+    ],
+    "locator": "Page seventeen, Section Six, subsection B, final remark after Theorem Five.",
+    "path": "README.md",
+    "prior_credit": "Gross and Goedicke posed this construction problem and formulated double perfection using standard and twisted autocorrelations, building on the Weyl–Heisenberg diagonal ansatz of Suhail Ahmad Rather.",
+    "revision": "57afe7cee98a7b89fbd7fb2bbfc84e023590f4b0",
+    "sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177"
+  },
+  "source_digest": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177",
+  "sources": {
+    "README.md": {
+      "sha256": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d₁ : ℕ) (hd₁ : 1 < d₁), ¬ (2 ∣ d₁) → ¬ (3 ∣ d₁) →\n    let d : ℕ := 2 * d₁\n    letI : NeZero d := ⟨by\n      change 2 * d₁ ≠ 0\n      omega⟩\n    let ω : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    ∃ f : ZMod d × ZMod d → ℂ,\n      (∀ a, ‖f a‖ = 1) ∧\n      ∀ a : ZMod d × ZMod d,\n        let δ : ℂ := if a = 0 then (d : ℂ) ^ 2 else 0\n        (Finset.univ.sum fun b => star (f b) * f (a + b)) = δ ∧\n        (Finset.univ.sum fun b =>\n          star (f b) * f (a + b) * ω ^ (a.1 * b.2 - a.2 * b.1).val) = δ\n",
+    "state": "preparing",
+    "target_digest": "b74298300f6bc174a7c76c8f753170db78aa9c4a520ef6c9f019ae9239a6a5a5"
+  },
+  "target_id": "proposition"
+}

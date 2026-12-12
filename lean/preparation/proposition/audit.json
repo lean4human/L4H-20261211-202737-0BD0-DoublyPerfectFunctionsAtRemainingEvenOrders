@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Half-order one would give order two, which the paper excludes. Even half-orders and multiples of three belong to the constructions outside the requested range.",
+      "clause": "admissible-orders",
+      "conclusion": "Every admissible modulus has the full witness obligation in the rest of the target, in the affirmative existence direction.",
+      "definitions": "The modulus is twice the natural half-order. The local nonzero instance makes this positive modulus available to the residue types.",
+      "dependencies": "The nonzero modulus is a consequence of the existing bound. Exposing the doubled natural number lets the tactic use that bound directly.",
+      "hypotheses": "The lower bound and both nondivisibility tests apply to the half-order. Its positivity follows from the named strict inequality.",
+      "nonvacuity": "Half-orders five, seven and eleven pass both tests and give the first admissible orders listed in the paper.",
+      "quantifiers": "The outer quantifier covers every natural half-order. Naming its lower-bound proof leaves the domain and logical order of the hypotheses intact.",
+      "scope_and_credit": "The last remark after Theorem Five is Gross and Goedicke’s construction question. The examples on page four and the obstruction on page two determine its lower boundary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero pair is an ordinary point in the domain. The domain covers the composite admissible moduli, beginning with ten.",
+      "clause": "function-domain",
+      "conclusion": "The one existential function is the common witness for pointwise unit modulus and the two universal correlation identities.",
+      "definitions": "The Cartesian product of two residue rings is the phase space, and the function takes values in the complex numbers.",
+      "dependencies": "The source phase space has one coordinate per block in this application. The target uses the nonzero residue type supplied by Mathlib.",
+      "hypotheses": "The half-order hypotheses determine the modulus. Function values have unrestricted complex type before the unit-modulus condition is imposed.",
+      "nonvacuity": "For every permitted modulus the finite phase space has the square of the modulus many points.",
+      "quantifiers": "One witness is quantified after each admissible half-order. Both coordinate types use the resulting modulus.",
+      "scope_and_credit": "Gross and Goedicke’s generalized phase-space definitions specialize here to the two coordinates used for matrices of the requested order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero shift the pairing vanishes. Using the natural residue representative implements the same phase at wraparound shifts.",
+      "clause": "symplectic-twist",
+      "conclusion": "The twist multiplies each conjugated-unshifted and shifted factor in the second autocorrelation by the root raised to the specified residue.",
+      "definitions": "The root uses the positive exponential. The pairing uses first times second minus second times first, and the least nonnegative residue serves as exponent.",
+      "dependencies": "The Lean exponential uses real pi and the complex imaginary unit. The residue projection supplies the exponent in the paper’s phase factor.",
+      "hypotheses": "Both coordinates are reduced modulo the positive order. The primitive root therefore has its order dividing every difference of integer lifts of the same residue.",
+      "nonvacuity": "At order ten the first and second standard basis vectors pair to one, so the phase convention can distinguish the two signs.",
+      "quantifiers": "The same root is used for all shifts and summation points at a fixed order. The symplectic value is computed for each pair of points.",
+      "scope_and_credit": "The phase convention follows Gross and Goedicke’s standard symplectic matrix and their definition of twisted cross-correlation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero point is included in the norm condition, as is each nonzero phase-space point.",
+      "clause": "unit-modulus",
+      "conclusion": "The same complex function takes a value of norm one at every point and also supplies both autocorrelations.",
+      "definitions": "The norm of a complex number in Lean expresses the absolute value used in the source’s unimodularity condition.",
+      "dependencies": "The complex norm matches the source convention. No restriction to a selected finite set of phases is imposed.",
+      "hypotheses": "The domain and order are already fixed. The pointwise norm condition is a conjunct of the required witness property.",
+      "nonvacuity": "The phase space contains the zero point for every admissible order, so the pointwise restriction has instances.",
+      "quantifiers": "The inner universal quantifier applies to every point of the phase space and refers to the witness chosen for that order.",
+      "scope_and_credit": "The first condition in Gross and Goedicke’s formulation of double perfection is unimodularity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source formula specifies the origin explicitly through the delta. Lean tests the zero pair in the product residue group.",
+      "clause": "scaled-delta",
+      "conclusion": "Both sums must equal the square of the order at the zero shift and must vanish at all other shifts.",
+      "definitions": "The ordinary delta takes value one at the zero pair and zero elsewhere. The square of the order is absorbed into Lean’s conditional.",
+      "dependencies": "At the origin the phase is one and each product equals one by the norm condition. The exhaustive sum there has the square of the order many summands.",
+      "hypotheses": "The normalization uses the same order as the coordinate modulus. The source exponent becomes two with one coordinate per block.",
+      "nonvacuity": "The admissible modulus ten has an origin and nonzero shifts, so both conditional values are relevant.",
+      "quantifiers": "The right-hand value is assigned for every shift in the two-coordinate phase space, and it is shared by both identities.",
+      "scope_and_credit": "The normalization is the two-coordinate specialization of the two delta identities in Gross and Goedicke’s equation seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin this is the sum of the squared absolute values. Away from the origin the sum must equal zero.",
+      "clause": "ordinary-autocorrelation",
+      "conclusion": "The ordinary autocorrelation equals the common scaled delta at all shifts, including the origin.",
+      "definitions": "The ordinary autocorrelation combines the complex conjugate of the unshifted value with the value at the sum of shift and point.",
+      "dependencies": "The exhaustive finite sum implements the exact unnormalized cross-correlation with both arguments set to the witness.",
+      "hypotheses": "This identity applies to the witness for the admissible order and uses componentwise addition at that modulus.",
+      "nonvacuity": "Admissible moduli have nonzero shifts, so the identity includes substantive cancellation conditions.",
+      "quantifiers": "For every shift in the phase space the summation variable ranges independently over every point of that same space.",
+      "scope_and_credit": "The first autocorrelation identity follows the definition and normalization in Gross and Goedicke’s equations six and seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin the symplectic factor equals one. Nonzero shifts still require cancellation of the twisted terms.",
+      "clause": "twisted-autocorrelation",
+      "conclusion": "The twisted autocorrelation of the same witness equals the same scaled delta at every shift.",
+      "definitions": "The second summand has the same complex conjugation and shift as the first sum and incorporates the symplectic root-of-unity factor.",
+      "dependencies": "The second autocorrelation depends on the positive root and the signed pairing fixed by the source. The summation remains exhaustive.",
+      "hypotheses": "The factor is evaluated in the residue ring at the same positive modulus and then lifted for exponentiation.",
+      "nonvacuity": "There are pairs of points with nonzero symplectic pairing in each admissible phase space.",
+      "quantifiers": "The same universal quantifier over shifts applies to the second sum, which again ranges over all summation points.",
+      "scope_and_credit": "Gross and Goedicke’s twisted autocorrelation is part of their explicit double-perfection definition and thus part of the final construction request.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cdcd4c4be0395a375cafd83302fd575bbb24ecfcfa842e454c5749e931594a69",
+  "repository": "lean4human/L4H-20261211-202737-0BD0-DoublyPerfectFunctionsAtRemainingEvenOrders",
+  "reviewer_operation": "site-review-r5UinwCxRdD5qW7Vt1NWmFWDzYVWBsfkYXP_tZwco2g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last remark after Theorem Five asks for a construction at every remaining even order. The earlier examples and the order-two exclusion determine the lower boundary, while equations five to seven give the phase space, root, signed pairing, unit modulus, and both exact correlations. The frozen target quantifies each such order and requires one function with all three properties and the source normalization at every shift. The surrounding binary kite observation and the support algebra question have their own paper locations.",
+  "source_digest": "9ba508546b57350eb5b30cf1e8ea870d0714d07e310c4afd4d7e4d5834e52177",
+  "target_id": "proposition"
+}
